@@ -1,122 +1,76 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { site, socials } from "./data/content";
+import Projects from "./components/Projects";
+import Marquee from "./components/Marquee";
+import Timeline from "./components/Timeline";
+import Creative from "./components/Creative";
+import Clock from "./components/Clock";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Section({ title, children, delay = 0 }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero ">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1 className="text-amber-600">Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <section className="rise mt-20" style={{ animationDelay: `${delay}ms` }}>
+      <h2 className="mb-6 text-sm font-medium">{title}</h2>
+      {children}
+    </section>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <main className="mx-auto max-w-[600px] px-6 pt-24 pb-16 sm:pt-32">
+      {/* Intro */}
+      <header className="rise">
+        <h1 className="text-base font-medium">{site.name}</h1>
+        <p className="text-muted">
+          {site.role} · {site.location}
+        </p>
+      </header>
+
+      <p className="rise mt-8 text-[17px] leading-relaxed" style={{ animationDelay: "80ms" }}>
+        {site.intro}
+      </p>
+
+      <p className="rise mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm" style={{ animationDelay: "160ms" }}>
+        {socials.map((s) => (
+          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="link">
+            {s.label}
+          </a>
+        ))}
+        {site.email && (
+          <a href={`mailto:${site.email}`} className="link">
+            Email
+          </a>
+        )}
+        {site.cv && (
+          <a href={site.cv} target="_blank" rel="noreferrer" className="link">
+            CV
+          </a>
+        )}
+      </p>
+
+      <Section title="Selected work" delay={240}>
+        <Projects />
+      </Section>
+
+      {/* Marquee breaks out a little wider than the text column */}
+      <section className="rise mt-20" style={{ animationDelay: "320ms" }}>
+        <h2 className="mb-6 text-sm font-medium">Stack</h2>
+        <div className="-mx-6">
+          <Marquee />
+        </div>
+      </section>
+
+      <Section title="Education" delay={400}>
+        <Timeline />
+      </Section>
+
+      <Section title="Beyond code" delay={480}>
+        <Creative />
+      </Section>
+
+      <footer className="mt-24 flex flex-wrap items-baseline justify-between gap-2 border-t border-line pt-6 text-xs text-faint">
+        <Clock />
+        <span>Updated {site.updated}</span>
+      </footer>
+    </main>
+  );
+}

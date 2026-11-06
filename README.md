@@ -1,16 +1,29 @@
-# React + Vite
+# Ayotheg — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Minimal black-and-white portfolio. React + Vite + Tailwind v4.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Editing content
 
-## React Compiler
+**Everything lives in [`src/data/content.js`](src/data/content.js).** You never need to touch components to update the site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| To change…            | Edit in `content.js`               |
+| --------------------- | ---------------------------------- |
+| Name, intro, location | `site`                             |
+| Social links          | `socials`                          |
+| Projects              | `projects` (copy a block, edit it) |
+| Stack marquee         | `stack` (icon = Simple Icons slug) |
+| Education timeline    | `education`                        |
+| Creative previews     | `creative.items`                   |
 
-## Expanding the Oxlint configuration
+- Any field left empty (`""`) is hidden automatically.
+- `featured: true` puts a project at the top.
+- Project screenshots → `public/projects/`, creative images/clips → `public/creative/`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Fonts
+
+Satoshi is loaded from Fontshare in `index.html`. To swap, load the new font there and change `--font-sans` in `src/index.css`.
