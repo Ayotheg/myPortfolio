@@ -27,9 +27,9 @@ export function Footer() {
       as="footer"
       className="mt-20 flex flex-col gap-1 border-t border-hairline pt-6 text-[12px] text-muted"
     >
-      <span>
-        {formatTime(now, site.timezone)}
-        {site.location && ` in ${site.location}`}
+      {/* The prerendered time is from build time; it's replaced on load. */}
+      <span suppressHydrationWarning>
+        {`${formatTime(now, site.timezone)}${site.location ? ` in ${site.location}` : ""}`}
       </span>
     </Reveal>
   );

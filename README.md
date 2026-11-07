@@ -44,15 +44,30 @@ npm run lint     # oxlint
    - Output directory: `dist`
 4. Click **Deploy**.
 
-### Connecting your domain (later)
+The live domain is **https://ayobuilds.vip** (canonical, Open Graph and sitemap
+all point there).
 
-1. In the Vercel project: **Settings → Domains → Add**, enter your domain, and
-   follow the DNS instructions it shows (an `A` record for the apex domain,
-   a `CNAME` for `www`).
-2. In `index.html`, uncomment the `canonical` and `og:url` tags, set them to
-   your domain, and change `og:image` / `twitter:image` to absolute URLs
-   (e.g. `https://yourdomain.com/og.png`).
-3. Add a 1200×630 `public/og.png` for link previews.
+## SEO
+
+- `npm run build` runs `vite build`, then `scripts/prerender.mjs`, which writes
+  the fully rendered page into `dist/index.html` so search engines and link
+  previews see the content without running JavaScript.
+- The prerender step also adds **Person / WebSite / ProfilePage structured
+  data** (JSON-LD), built from `content.js`. Every http(s) link in
+  `contact.rows` (except WhatsApp) is listed as one of your profiles
+  (`sameAs`), which is how Google connects your socials to you.
+- `public/og.png` is the share image (1200×630); `public/sitemap.xml` and
+  `public/robots.txt` are static.
+
+**To do outside the code:**
+1. [Google Search Console](https://search.google.com/search-console): add the
+   domain `ayobuilds.vip`, verify with the DNS TXT record (add it in Vercel →
+   Domains), submit `https://ayobuilds.vip/sitemap.xml`, then use URL
+   Inspection → Request indexing on the homepage.
+2. Put `https://ayobuilds.vip` in the website field of GitHub, LinkedIn, X and
+   both Instagram profiles.
+3. Use "Ayoola Omoniyi" as the display name (or in the bio) on every profile.
+4. If Google later shows a knowledge panel for your name, claim it.
 
 ## Changing the font
 

@@ -44,6 +44,10 @@ export const site = {
   location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
   email: "omoniyisultan9@gmail.com",
+  // Used for Google (structured data). Social profiles for Google come
+  // automatically from the http(s) links in `contact.rows` below.
+  url: "https://ayobuilds.vip/",
+  alternateNames: ["Ayotheg", "AyotheGrapher"],
 };
 
 export const intro = {
