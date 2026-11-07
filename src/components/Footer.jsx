@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/content.js";
+import { Reveal } from "./Reveal.jsx";
 
 function formatTime(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -22,11 +23,14 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="mt-20 flex flex-col gap-1 border-t border-hairline pt-6 text-[12px] text-muted">
+    <Reveal
+      as="footer"
+      className="mt-20 flex flex-col gap-1 border-t border-hairline pt-6 text-[12px] text-muted"
+    >
       <span>
         {formatTime(now, site.timezone)}
         {site.location && ` in ${site.location}`}
       </span>
-    </footer>
+    </Reveal>
   );
 }

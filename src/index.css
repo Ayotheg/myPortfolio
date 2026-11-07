@@ -54,6 +54,29 @@ a{color:#0a0a0a}a:hover{color:#0a0a0a;text-decoration-color:#0a0a0a}
   mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
 }
 
+/* Scroll fade: blocks fade/slide in as they enter, out as they leave. */
+.reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.reveal[data-reveal="below"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.reveal[data-reveal="above"] {
+  opacity: 0;
+  transform: translateY(-16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Education: draws in on scroll; final state = the reference exactly. */
 .timeline-line {
   transform-origin: top;

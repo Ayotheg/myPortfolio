@@ -29,12 +29,10 @@ import {
   siClaude,
   siCss,
   siFigma,
-  siFirebase,
   siGit,
   siHtml5,
   siJavascript,
   siReact,
-  siSupabase,
   siTailwindcss,
   siTypescript,
   siVite,
@@ -53,7 +51,7 @@ export const intro = {
   paragraphs: [
     "I love building cool stuff, breaking things, and figuring out how they work.",
     "I’m a frontend engineer who builds complete, working products, from polished interfaces to the logic behind them, with a designer’s eye for UI/UX.",
-    "I’m also {multifaceted}: I design, shoot and edit, and I’m a tech geek who shares what I learn through tech content.",
+    "I’m also {multifaceted}: I design, shoot and edit, and I’m a tech nerd at heart, curious about everything.",
   ],
 };
 
@@ -117,8 +115,6 @@ export const stack = [
   { name: "React", icon: siReact },
   { name: "Tailwind", icon: siTailwindcss },
   { name: "Vite", icon: siVite },
-  { name: "Supabase", icon: siSupabase },
-  { name: "Firebase", icon: siFirebase },
   { name: "Git", icon: siGit },
   { name: "Figma", icon: siFigma },
   { name: "After Effects", icon: null },
