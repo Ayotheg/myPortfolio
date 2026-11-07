@@ -1,111 +1,85 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Design tokens (values from design/reference.html).
+   To swap the font (e.g. to Satoshi), change --font-sans and the
+   Google Fonts <link> in index.html. */
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-hairline: #ebebeb;
+  --color-underline: #d4d4d4;
+  --color-accent: #e5484d;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+/*
+ * ── Copied as-is from design/reference.html <style> ──
+ * Kept in the base layer so element colours set on a link (the equivalent of
+ * the reference's inline styles) win over a / a:hover, exactly as in the
+ * reference.
+ */
+@layer base {
+body{margin:0;background:#ffffff}
+a{color:#0a0a0a}a:hover{color:#0a0a0a;text-decoration-color:#0a0a0a}
+}
+@keyframes ayo-scroll{to{transform:translateX(-50%)}}
+.ayo-track{animation:ayo-scroll 40s linear infinite}
+.ayo-marquee:hover .ayo-track{animation-play-state:paused}
+@keyframes ayo-blink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(0.1)}}
+.ayo-eye{display:inline-block;transform-origin:center;animation:ayo-blink 4.5s infinite}
+@keyframes ayo-twitch{0%,70%,80%,100%{transform:rotate(0deg)}74%{transform:rotate(-10deg)}77%{transform:rotate(6deg)}}
+.ayo-ears{display:inline-block;transform-origin:50% 100%;animation:ayo-twitch 6s ease-in-out infinite}
+@keyframes ayo-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ayo-circle{stroke-dasharray:1;stroke-dashoffset:0;animation:ayo-draw 1.1s .3s cubic-bezier(.6,0,.3,1) backwards}
+@media (prefers-reduced-motion: reduce){.ayo-circle{animation:none;stroke-dashoffset:0}.ayo-track{animation-duration:160s}.ayo-eye,.ayo-ears{animation:none}}
+/* ── end of copied block ── */
+
+/* Page wrapper: same as the reference's outer <div>. */
+@layer base {
+  body {
+    color: #0a0a0a;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+/* Marquee edge fade (inline style in the reference). */
+.ayo-marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
+/* Education: draws in on scroll; final state = the reference exactly. */
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.timeline-item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transition-delay: calc(var(--i, 0) * 180ms + 200ms);
+}
+.is-revealed .timeline-line {
+  transform: none;
+}
+.is-revealed .timeline-item {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-line,
+  .timeline-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
