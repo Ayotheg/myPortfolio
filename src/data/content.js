@@ -159,6 +159,19 @@ export const beyondCode = {
 export const contact = {
   heading: "If you’re building something meaningful, let’s work together.",
   button: { label: "Email me ↗", href: "mailto:omoniyisultan9@gmail.com" },
+  // Outlined button next to "Email me". Paste your Cal.com / Calendly link;
+  // "" hides it.
+  booking: { label: "Book a call ↗", href: "https://cal.com/omoniyi-sultan/15min" },
+  // Quick-message form, hidden until the visitor opens it. Get a free access
+  // key at https://web3forms.com (enter your email, it's sent to you) and
+  // paste it here. Messages arrive in your inbox. "" hides the form.
+  // The key is safe to have in the page; it only lets people send to you.
+  quickNote: {
+    accessKey: "12ca2455-76f2-44ea-a207-81c7242523cf",
+    prompt: "Not an email person?",
+    toggle: "Leave a quick note",
+    success: "Thanks, I’ll get back to you soon.",
+  },
   rows: [
     { label: "Email", value: "omoniyisultan9@gmail.com", href: "mailto:omoniyisultan9@gmail.com" },
     { label: "GitHub", value: "@Ayotheg", href: "https://github.com/Ayotheg" },

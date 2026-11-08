@@ -1,10 +1,11 @@
 import { contact } from "../data/content.js";
 import { Link, TextLink } from "./Link.jsx";
+import { QuickNote } from "./QuickNote.jsx";
 import { RowList } from "./RowList.jsx";
 import { Section } from "./Section.jsx";
 
 export function Contact() {
-  const { heading, button, secondary, rows } = contact;
+  const { heading, button, booking, secondary, quickNote, rows } = contact;
 
   return (
     <Section id="contact" className="mt-24">
@@ -20,12 +21,21 @@ export function Contact() {
             {button.label}
           </Link>
         )}
+        {booking?.href && (
+          <Link
+            href={booking.href}
+            className="inline-flex min-h-11 items-center rounded-[999px] border border-hairline px-5 text-[14px] font-medium text-ink no-underline transition-colors hover:border-ink"
+          >
+            {booking.label}
+          </Link>
+        )}
         {secondary?.href && (
           <span className="self-center text-[14px] text-muted">
             {secondary.before} <TextLink href={secondary.href}>{secondary.label}</TextLink>
           </span>
         )}
       </div>
+      {quickNote?.accessKey && <QuickNote {...quickNote} />}
       <RowList rows={rows} rowPadding="py-3.5" wrapValue className="mt-10" />
     </Section>
   );
