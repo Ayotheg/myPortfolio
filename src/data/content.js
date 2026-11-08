@@ -64,7 +64,6 @@ export const heroLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/omoniyisultan" },
   { label: "X", href: "https://x.com/AyotheGrapher_" },
   { label: "Instagram", href: "https://instagram.com/haywhyshotz_" },
-  { label: "WhatsApp", href: "https://wa.me/2348101734037" },
 ];
 
 export const projects = [
@@ -160,14 +159,8 @@ export const beyondCode = {
 export const contact = {
   heading: "If you’re building something meaningful, let’s work together.",
   button: { label: "Email me ↗", href: "mailto:omoniyisultan9@gmail.com" },
-  secondary: {
-    before: "or message me on",
-    label: "WhatsApp",
-    href: "https://wa.me/2348101734037",
-  },
   rows: [
     { label: "Email", value: "omoniyisultan9@gmail.com", href: "mailto:omoniyisultan9@gmail.com" },
-    { label: "WhatsApp", value: "+234 810 173 4037", href: "https://wa.me/2348101734037" },
     { label: "GitHub", value: "@Ayotheg", href: "https://github.com/Ayotheg" },
     { label: "LinkedIn", value: "omoniyisultan", href: "https://www.linkedin.com/in/omoniyisultan" },
     { label: "X", value: "@AyotheGrapher_", href: "https://x.com/AyotheGrapher_" },

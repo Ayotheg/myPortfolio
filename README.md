@@ -54,7 +54,7 @@ all point there).
   previews see the content without running JavaScript.
 - The prerender step also adds **Person / WebSite / ProfilePage structured
   data** (JSON-LD), built from `content.js`. Every http(s) link in
-  `contact.rows` (except WhatsApp) is listed as one of your profiles
+  `contact.rows` is listed as one of your profiles
   (`sameAs`), which is how Google connects your socials to you.
 - `public/og.png` is the share image (1200×630); `public/sitemap.xml` and
   `public/robots.txt` are static.

@@ -9,13 +9,9 @@ export function render() {
 }
 
 export function structuredData() {
-  // Every http(s) profile link in the contact list, except WhatsApp.
+  // Every http(s) profile link in the contact list.
   const sameAs = [
-    ...new Set(
-      contact.rows
-        .map((r) => r.href)
-        .filter((h) => /^https?:\/\//.test(h) && !h.includes("wa.me")),
-    ),
+    ...new Set(contact.rows.map((r) => r.href).filter((h) => /^https?:\/\//.test(h))),
   ];
   const latestSchool = education.at(-1)?.school;
   const description = intro.paragraphs[1]?.replace(/[{}]/g, "");
