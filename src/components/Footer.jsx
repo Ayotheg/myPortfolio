@@ -13,23 +13,47 @@ function formatTime(date, timeZone) {
   return `${get("hour")}:${get("minute")}${get("dayPeriod").toLowerCase()}`;
 }
 
-/** Live clock, e.g. "7:53pm in Lagos, Nigeria". Updates every 20s. */
+/**
+ * Live clock, e.g. "7:53pm in Lagos, Nigeria", always in `site.timezone`
+ * (not the visitor's). The time is only rendered after load, so the
+ * prerendered page never shows a stale build-time clock. Ticks exactly on
+ * each minute change, and resyncs when the tab becomes visible again.
+ */
 export function Footer() {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(null);
 
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 20_000);
-    return () => clearInterval(id);
+    let timer;
+    const tick = () => {
+      const d = new Date();
+      setNow(d);
+      // Next update right as the minute rolls over.
+      timer = setTimeout(tick, 60_000 - (d.getSeconds() * 1000 + d.getMilliseconds()) + 50);
+    };
+    const resync = () => {
+      if (document.visibilityState === "visible") {
+        clearTimeout(timer);
+        tick();
+      }
+    };
+    tick();
+    document.addEventListener("visibilitychange", resync);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", resync);
+    };
   }, []);
+
+  const time = now ? formatTime(now, site.timezone) : "";
 
   return (
     <Reveal
       as="footer"
       className="mt-20 flex flex-col gap-1 border-t border-hairline pt-6 text-[12px] text-muted"
     >
-      {/* The prerendered time is from build time; it's replaced on load. */}
-      <span suppressHydrationWarning>
-        {`${formatTime(now, site.timezone)}${site.location ? ` in ${site.location}` : ""}`}
+      <span className={`transition-opacity duration-500 ${now ? "opacity-100" : "opacity-0"}`}>
+        {time}
+        {site.location ? ` in ${site.location}` : ""}
       </span>
     </Reveal>
   );
