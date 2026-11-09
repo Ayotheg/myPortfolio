@@ -120,7 +120,7 @@ export const stack = [
   { name: "Vite", icon: siVite },
   { name: "Git", icon: siGit },
   { name: "Figma", icon: siFigma },
-  { name: "After Effects", icon: null },
+  // { name: "After Effects", icon: null },
   { name: "Claude", icon: siClaude },
 ];
 
