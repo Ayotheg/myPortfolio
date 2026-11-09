@@ -81,7 +81,7 @@ export const projects = [
     description:
       "Website for CAC Agbala Itura, Oke-Odo: services, events and ministry information.",
     stack: ["React", "Tailwind"],
-    live: "",
+    live: "https://cacvoc-web.vercel.app",
     image: "",
     featured: false,
   },
@@ -181,3 +181,5 @@ export const contact = {
     { label: "Design & motion", value: "@oasvisuals_", href: "https://instagram.com/oasvisuals_" },
   ],
 };
+
+
