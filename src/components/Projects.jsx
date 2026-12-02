@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { allProjectsLink, projects } from "../data/content.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
 import { Link, TextLink } from "./Link.jsx";
+import { ProjectInsights } from "./ProjectInsights.jsx";
 import { Section } from "./Section.jsx";
 
 const PREVIEW_W = 280;
@@ -80,6 +81,7 @@ export function Projects() {
                 {stack.length > 0 && (
                   <p className="m-0 mt-1 text-[12px] text-muted">{stack.join(" · ")}</p>
                 )}
+                {p.insights && <ProjectInsights {...p.insights} />}
                 {!canHover && p.image && (
                   <img
                     src={p.image}

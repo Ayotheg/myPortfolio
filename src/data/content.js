@@ -75,6 +75,22 @@ export const projects = [
     live: "https://mapsbyfuta.xyz",
     image: "", // optional: /projects/mapsbyfuta.png
     featured: true,
+    insights: {
+      highlights: [
+        { value: "1.2k+", label: "monthly visitors" },
+        { value: "25k+", label: "actions" },
+      ],
+      toggle: "Insights",
+      period: "30-day snapshot",
+      rows: [
+        { label: "Unique visitors", value: "1,212", change: "+27%" },
+        { label: "Visits", value: "5,810", change: "+244%" },
+        { label: "Page views", value: "9,586", change: "+140%" },
+        { label: "In-app actions", value: "25,996", detail: "taps, searches, directions" },
+        { label: "Avg. session", value: "5 min" },
+        { label: "Device split", value: "91% mobile · 9% desktop" },
+      ],
+    },
   },
   {
     title: "CAC VOC",
