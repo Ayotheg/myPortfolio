@@ -106,3 +106,22 @@ a{color:#0a0a0a}a:hover{color:#0a0a0a;text-decoration-color:#0a0a0a}
     transition: none;
   }
 }
+
+/* Live project previews: subtle monochrome sheen while iframe loads. */
+@keyframes preview-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.preview-sheen {
+  animation: preview-sheen 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-sheen {
+    animation: none;
+    display: none;
+  }
+}
