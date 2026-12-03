@@ -113,8 +113,73 @@ export const projects = [
     title: "Jossyglamour",
     description: "Client website rebuild.",
     stack: ["JavaScript", "CSS"],
-    live: "jossyglamour.com",
+    live: "https://jossyglamour.com",
     image: "",
+    featured: false,
+  },
+  {
+    title: "Eductar",
+    description:
+      "Animated onboarding and student authentication experience for a learning platform.",
+    stack: ["React", "Tailwind", "GSAP"],
+    live: "https://eductar.vercel.app/",
+    image: "",
+    featured: false,
+  },
+  {
+    title: "ColorMatch NG",
+    description:
+      "AI-powered paint colour suggestion tool built for Nigerian paint shops.",
+    stack: ["React", "Tailwind"],
+    live: "https://color-match-ng.vercel.app/",
+    image: "",
+    featured: false,
+  },
+  {
+    title: "Proposal Web",
+    description:
+      "Interactive chapter-by-chapter proposal experience with motion, gallery and music.",
+    stack: ["React", "Framer Motion"],
+    live: "https://proposal-web-pied.vercel.app/",
+    image: "",
+    featured: false,
+  },
+  {
+    title: "Transformation Haven",
+    description:
+      "Website for Transformation Haven Caring Hearts Foundation: causes, outreach and donations.",
+    stack: ["HTML", "SCSS", "JavaScript"],
+    live: "https://thchf.org/",
+    image: "",
+    featured: false,
+  },
+  {
+    title: "CBG Consulting",
+    description:
+      "Corporate website for a UK business advisory and digital transformation firm.",
+    stack: ["HTML", "CSS", "GSAP"],
+    live: "https://cbg-consultation.github.io/CBGConsultingLtd/",
+    image: "",
+    featured: false,
+  },
+  {
+    title: "Welders Kit",
+    description:
+      "Mobile web toolkit for welders with calculators, safety guides and field utilities.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    live: "https://ayotheg.github.io/welderskit/",
+    image: "",
+    previewMode: "mobile",
+    featured: false,
+  },
+  {
+    title: "Finder AI",
+    description:
+      "Mobile computer-vision web app that locates household objects from a prompt and photo.",
+    stack: ["JavaScript", "Roboflow", "CSS"],
+    live: "https://ayotheg.github.io/Finder-AI/",
+    image: "",
+    previewMode: "mobile",
     featured: false,
   },
 ];
