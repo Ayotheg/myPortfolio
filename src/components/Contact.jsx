@@ -1,4 +1,4 @@
-import { contact } from "../data/content.js";
+import { contact, resume } from "../data/content.js";
 import { Link, TextLink } from "./Link.jsx";
 import { QuickNote } from "./QuickNote.jsx";
 import { RowList } from "./RowList.jsx";
@@ -12,7 +12,7 @@ export function Contact() {
       {heading && (
         <p className="m-0 text-[22px] leading-[1.4] font-medium tracking-[-0.01em]">{heading}</p>
       )}
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-5 flex flex-wrap items-center gap-3">
         {button?.href && (
           <Link
             href={button.href}
@@ -28,6 +28,16 @@ export function Contact() {
           >
             {booking.label}
           </Link>
+        )}
+        {resume?.href && (
+          <TextLink
+            href={resume.href}
+            target="_blank"
+            rel="noreferrer"
+            className="px-1 text-[14px]"
+          >
+            {resume.label}
+          </TextLink>
         )}
         {secondary?.href && (
           <span className="self-center text-[14px] text-muted">
