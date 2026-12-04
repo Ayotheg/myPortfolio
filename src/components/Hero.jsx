@@ -1,4 +1,4 @@
-import { heroLinks, intro, site } from "../data/content.js";
+import { heroLinks, intro, resume, site } from "../data/content.js";
 import { TextLink } from "./Link.jsx";
 
 function Bunny() {
@@ -82,13 +82,22 @@ export function Hero() {
         </div>
       )}
 
-      {links.length > 0 && (
+      {(links.length > 0 || resume?.href) && (
         <nav aria-label="Links" className="mt-6 flex flex-wrap gap-x-4 gap-y-1">
           {links.map((l) => (
             <TextLink key={l.label} href={l.href} className="text-[14px]">
               {l.label}
             </TextLink>
           ))}
+          {resume?.href && (
+            <TextLink
+              href={resume.href}
+              download={resume.filename || true}
+              className="text-[14px]"
+            >
+              {resume.label}
+            </TextLink>
+          )}
         </nav>
       )}
     </>

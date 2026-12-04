@@ -2,6 +2,7 @@ import { BeyondCode } from "./components/BeyondCode.jsx";
 import { Contact } from "./components/Contact.jsx";
 import { Education } from "./components/Education.jsx";
 import { Footer } from "./components/Footer.jsx";
+import { Hackathons } from "./components/Hackathons.jsx";
 import { Hero } from "./components/Hero.jsx";
 import { Projects } from "./components/Projects.jsx";
 import { Stack } from "./components/Stack.jsx";
@@ -14,6 +15,7 @@ export default function App() {
         <Projects />
         <Stack />
         <Education />
+        <Hackathons />
         <BeyondCode />
         <Contact />
         <Footer />
