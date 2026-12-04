@@ -32,7 +32,8 @@ export function Contact() {
         {resume?.href && (
           <TextLink
             href={resume.href}
-            download={resume.filename || true}
+            target="_blank"
+            rel="noreferrer"
             className="px-1 text-[14px]"
           >
             {resume.label}

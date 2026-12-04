@@ -59,13 +59,12 @@ export const intro = {
   ],
 };
 
-// RESUME DOWNLOAD
+// RESUME
 // Place your PDF in /public/resume.pdf (or update `href` below to match your
 // filename, e.g. "/Ayoola-Omoniyi-Resume.pdf"). Leave `href` as "" to hide it.
 export const resume = {
-  label: "Resume ↓",
+  label: "Resume ↗",
   href: "/resume.pdf",
-  filename: "Ayoola-Omoniyi-Resume.pdf",
 };
 
 export const heroLinks = [
@@ -228,11 +227,6 @@ export const education = [
     detail: "B.Tech Information Technology",
     years: "2025 – 2030",
   },
-];
-
-export const hackathons = [
-  { event: "Ogun Innovate Hackathon", note: "Team Async", year: "2026" },
-  { event: "Wema Bank Hackaholics 7.0", note: "Participant", year: "2026" },
 ];
 
 export const beyondCode = {

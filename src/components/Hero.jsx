@@ -92,7 +92,8 @@ export function Hero() {
           {resume?.href && (
             <TextLink
               href={resume.href}
-              download={resume.filename || true}
+              target="_blank"
+              rel="noreferrer"
               className="text-[14px]"
             >
               {resume.label}
