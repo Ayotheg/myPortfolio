@@ -39,11 +39,11 @@ import {
 } from "simple-icons";
 
 export const site = {
-  name: "Ayoola Omoniyi",
+  name: "Ayoola Sultan",
   role: "Frontend Engineer",
-  location: "Lagos, Nigeria",
+  // location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
-  email: "omoniyisultan9@gmail.com",
+  email: "studio@ayobuilds.vip",
   // Used for Google (structured data). Social profiles for Google come
   // automatically from the http(s) links in `contact.rows` below.
   url: "https://ayobuilds.vip/",
@@ -247,7 +247,7 @@ export const beyondCode = {
 
 export const contact = {
   heading: "If you’re building something meaningful, let’s work together.",
-  button: { label: "Email me ↗", href: "mailto:omoniyisultan9@gmail.com" },
+  button: { label: "Email me ↗", href: "mailto:studio@ayobuilds.vip" },
   // Outlined button next to "Email me". Paste your Cal.com / Calendly link;
   // "" hides it.
   booking: { label: "Book a call ↗", href: "https://cal.com/omoniyi-sultan/15min" },
@@ -262,7 +262,7 @@ export const contact = {
     success: "Thanks, I’ll get back to you soon.",
   },
   rows: [
-    { label: "Email", value: "omoniyisultan9@gmail.com", href: "mailto:omoniyisultan9@gmail.com" },
+    { label: "Email", value: "studio@ayobuilds.vip", href: "mailto:studio@ayobuilds.vip" },
     { label: "GitHub", value: "@Ayotheg", href: "https://github.com/Ayotheg" },
     { label: "LinkedIn", value: "omoniyisultan", href: "https://www.linkedin.com/in/omoniyisultan" },
     { label: "X", value: "@AyotheGrapher_", href: "https://x.com/AyotheGrapher_" },
