@@ -29,11 +29,13 @@ export function structuredData() {
         jobTitle: site.role,
         description,
         email: `mailto:${site.email}`,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: site.location.split(",")[0].trim(),
-          addressCountry: "NG",
-        },
+        ...(site.location && {
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: site.location.split(",")[0].trim(),
+            addressCountry: "NG",
+          },
+        }),
         ...(latestSchool && {
           alumniOf: { "@type": "CollegeOrUniversity", name: latestSchool },
         }),
