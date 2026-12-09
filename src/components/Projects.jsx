@@ -20,7 +20,6 @@ export function Projects() {
   const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
   const [preview, setPreview] = useState(null);
   const [showAll, setShowAll] = useState(false);
-  const [hasExpanded, setHasExpanded] = useState(false);
   const moreId = useId();
   const previewRef = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
@@ -45,7 +44,6 @@ export function Projects() {
   const extra = list.slice(INITIAL_VISIBLE);
 
   const toggleMore = () => {
-    setHasExpanded(true);
     setShowAll((open) => !open);
   };
 
@@ -167,7 +165,7 @@ export function Projects() {
         >
           <div className="overflow-hidden">
             <ul className="m-0 list-none p-0">
-              {extra.map((p, i) => renderProject(p, i + INITIAL_VISIBLE, hasExpanded))}
+              {extra.map((p, i) => renderProject(p, i + INITIAL_VISIBLE, showAll))}
             </ul>
           </div>
         </div>

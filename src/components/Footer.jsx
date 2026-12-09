@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { site } from "../data/content.js";
 import { Reveal } from "./Reveal.jsx";
 
-function formatTime(date) {
+function formatTime(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
@@ -12,9 +14,10 @@ function formatTime(date) {
 }
 
 /**
- * Shows the visitor's local time. It is only rendered after load, so the
- * prerendered page never shows a stale build-time clock. Ticks exactly on each
- * minute change, and resyncs when the tab becomes visible again.
+ * Live clock, e.g. "7:53pm in Lagos, Nigeria", always in `site.timezone`
+ * (not the visitor's). The time is only rendered after load, so the
+ * prerendered page never shows a stale build-time clock. Ticks exactly on
+ * each minute change, and resyncs when the tab becomes visible again.
  */
 export function Footer() {
   const [now, setNow] = useState(null);
@@ -41,7 +44,7 @@ export function Footer() {
     };
   }, []);
 
-  const time = now ? formatTime(now) : "";
+  const time = now ? formatTime(now, site.timezone) : "";
 
   return (
     <Reveal
@@ -50,6 +53,7 @@ export function Footer() {
     >
       <span className={`transition-opacity duration-500 ${now ? "opacity-100" : "opacity-0"}`}>
         {time}
+        {site.location ? ` in ${site.location}` : ""}
       </span>
     </Reveal>
   );

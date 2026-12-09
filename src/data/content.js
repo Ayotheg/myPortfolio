@@ -39,9 +39,9 @@ import {
 } from "simple-icons";
 
 export const site = {
-  name: "Ayoola Sultan",
+  name: "Ayoola Omoniyi",
   role: "Frontend Engineer",
-  // location: "Lagos, Nigeria",
+  location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
   email: "studio@ayobuilds.vip",
   // Used for Google (structured data). Social profiles for Google come

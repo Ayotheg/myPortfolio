@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "./Link.jsx";
 
-const VIRTUAL_DESKTOP_W = 1280;
+const VIRTUAL_FEATURED_W = 1200;
+const VIRTUAL_COMPACT_W = 1024;
 const VIRTUAL_MOBILE_W = 390;
 
 const normalizeUrl = (href) =>
@@ -17,11 +18,12 @@ function displayHost(href) {
 
 /**
  * Monochrome live website preview that stays true to the portfolio's black-and-white
- * editorial palette:
- * - Lazy-mounts the iframe only when scrolled near the viewport.
+ * editorial palette while protecting browser memory:
+ * - Mounts the iframe only while near the viewport and unmounts it once scrolled away,
+ *   preventing mobile/Safari OOM tab reloads from accumulated cross-origin iframes.
  * - Softly fades in as it enters the viewport (respecting reduced motion).
  * - Renders grayscale by default and gently reveals colour on hover.
- * - Uses pointer-events-none on the iframe so page scrolling is never hijacked.
+ * - Sandboxed (no top-level navigation/modals) and pointer-events-none so scrolling is never hijacked.
  */
 export function LivePreview({ href, title, variant = "compact", mode = "desktop" }) {
   const wrapRef = useRef(null);
@@ -30,14 +32,18 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
   const [inView, setInView] = useState(false);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [box, setBox] = useState({ width: variant === "featured" ? 552 : 188, height: variant === "featured" ? 310 : 118 });
+  const [box, setBox] = useState({
+    width: variant === "featured" ? 552 : 192,
+    height: variant === "featured" ? 310 : 120,
+  });
 
   const src = normalizeUrl(href);
   const host = displayHost(href);
   const isFeatured = variant === "featured";
   const isMobile = mode === "mobile";
+  const virtualDesktopW = isFeatured ? VIRTUAL_FEATURED_W : VIRTUAL_COMPACT_W;
 
-  // Reveal softly on scroll and start loading slightly before entering view.
+  // Reveal softly once on scroll, and mount/unmount the iframe strictly around the viewport.
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
@@ -45,6 +51,9 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
       setShouldLoad(true);
       return;
     }
+
+    let mountTimer = 0;
+    let unmountTimer = 0;
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -58,32 +67,48 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
 
     const loadObserver = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoad(true);
-          loadObserver.disconnect();
+        const visible = entries.some((e) => e.isIntersecting);
+        clearTimeout(mountTimer);
+        clearTimeout(unmountTimer);
+
+        if (visible) {
+          // Small settle delay avoids spawning iframes during fast scroll flicks.
+          mountTimer = setTimeout(() => setShouldLoad(true), 150);
+        } else {
+          // Unmount offscreen iframes to release renderer & GPU texture memory.
+          unmountTimer = setTimeout(() => {
+            setShouldLoad(false);
+            setLoaded(false);
+          }, 400);
         }
       },
-      { rootMargin: "240px 0px" },
+      { rootMargin: "100px 0px" },
     );
 
     revealObserver.observe(el);
     loadObserver.observe(el);
 
     return () => {
+      clearTimeout(mountTimer);
+      clearTimeout(unmountTimer);
       revealObserver.disconnect();
       loadObserver.disconnect();
     };
   }, []);
 
-  // Keep scaled iframe dimensions pixel-accurate across all screen widths.
+  // Keep scaled iframe dimensions accurate without spurious re-renders on sub-pixel shifts.
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        setBox({ width: rect.width, height: rect.height });
+      const width = Math.round(rect.width);
+      const height = Math.round(rect.height);
+      if (width > 0 && height > 0) {
+        setBox((prev) =>
+          prev.width === width && prev.height === height ? prev : { width, height },
+        );
       }
     };
 
@@ -101,8 +126,8 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
     return () => clearTimeout(timer);
   }, [shouldLoad, loaded]);
 
-  const desktopScale = box.width / VIRTUAL_DESKTOP_W;
-  const desktopVirtualH = Math.max(720, Math.ceil(box.height / desktopScale));
+  const desktopScale = box.width / virtualDesktopW;
+  const desktopVirtualH = Math.max(640, Math.ceil(box.height / desktopScale));
 
   const phoneW = Math.round(box.width * 0.56);
   const phoneH = Math.round(box.height * 0.9);
@@ -176,6 +201,7 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
                       tabIndex={-1}
                       aria-hidden="true"
                       referrerPolicy="no-referrer"
+                      sandbox="allow-scripts allow-same-origin"
                       onLoad={() => setLoaded(true)}
                       className="pointer-events-none block border-0 bg-paper"
                       style={{
@@ -195,10 +221,11 @@ export function LivePreview({ href, title, variant = "compact", mode = "desktop"
                   tabIndex={-1}
                   aria-hidden="true"
                   referrerPolicy="no-referrer"
+                  sandbox="allow-scripts allow-same-origin"
                   onLoad={() => setLoaded(true)}
                   className="pointer-events-none block border-0 bg-paper"
                   style={{
-                    width: VIRTUAL_DESKTOP_W,
+                    width: virtualDesktopW,
                     height: desktopVirtualH,
                     transform: `scale(${desktopScale})`,
                     transformOrigin: "top left",
