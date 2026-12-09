@@ -101,6 +101,15 @@ export const projects = [
     },
   },
   {
+    title: "ColorMatch NG",
+    description:
+      "AI-powered paint colour suggestion tool built for Nigerian paint shops.",
+    stack: ["React", "Tailwind"],
+    live: "https://color-match-ng.vercel.app/",
+    image: "",
+    featured: false,
+  },
+  {
     title: "CAC VOC",
     description:
       "Website for CAC Agbala Itura, Oke-Odo: services, events and ministry information.",
@@ -131,15 +140,6 @@ export const projects = [
       "Animated onboarding and student authentication experience for a learning platform.",
     stack: ["React", "Tailwind", "GSAP"],
     live: "https://eductar.vercel.app/",
-    image: "",
-    featured: false,
-  },
-  {
-    title: "ColorMatch NG",
-    description:
-      "AI-powered paint colour suggestion tool built for Nigerian paint shops.",
-    stack: ["React", "Tailwind"],
-    live: "https://color-match-ng.vercel.app/",
     image: "",
     featured: false,
   },
@@ -177,7 +177,6 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     live: "https://ayotheg.github.io/welderskit/",
     image: "",
-    previewMode: "mobile",
     featured: false,
   },
   {
@@ -187,7 +186,6 @@ export const projects = [
     stack: ["JavaScript", "Roboflow", "CSS"],
     live: "https://ayotheg.github.io/Finder-AI/",
     image: "",
-    previewMode: "mobile",
     featured: false,
   },
 ];
